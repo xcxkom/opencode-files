@@ -25,7 +25,12 @@
     "build": "tsc",
     "typecheck": "tsc --noEmit"
   },
-  "keywords": ["opencode", "opencode-plugin", "tui", "file-tree"],
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "tui",
+    "file-tree"
+  ],
   "license": "MIT",
   "peerDependencies": {
     "@opencode-ai/plugin": ">=1.14.0",
@@ -37,6 +42,7 @@
   "devDependencies": {
     "@opencode-ai/plugin": "^1.14.50",
     "@opencode-ai/sdk": "^1.14.50",
+    "@types/node": "^26.0.1",
     "typescript": "^5.8.0"
   }
 }

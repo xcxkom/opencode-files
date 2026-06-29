@@ -2,14 +2,13 @@
 import { createMemo, createSignal, onMount, onCleanup, For, type JSX } from "solid-js"
 import type { TuiPluginApi } from "@opencode-ai/plugin/tui"
 import type { BoxRenderable } from "@opentui/core"
-import { createPalette, type Palette } from "./colors.js"
+import { createPalette, rgbaToHex, type Palette } from "./colors.js"
 import { scanDir, loadChildren, type TreeNode as TreeNodeData } from "./scanner.js"
 import { parseGitignore } from "./gitignore.js"
 import { startPolling, type FileStatus } from "./gitStatus.js"
 import { createKV } from "./kv.js"
 import { TreeNode } from "./TreeNode.jsx"
 import { existsSync } from "node:fs"
-import { resolve } from "node:path"
 
 interface FileTreeProps {
   api: TuiPluginApi
@@ -17,11 +16,6 @@ interface FileTreeProps {
   sessionId: string
   maxDepth: number
   pollIntervalMs: number
-}
-
-function rgbaToHex(c: { r: number; g: number; b: number; a: number }): string {
-  const toHex = (n: number) => Math.round(n * 255).toString(16).padStart(2, "0")
-  return `#${toHex(c.r)}${toHex(c.g)}${toHex(c.b)}`
 }
 
 function updateTree(
@@ -79,16 +73,21 @@ export function FileTree(props: FileTreeProps): JSX.Element {
   })
 
   function handleToggle(dirPath: string) {
+    const isExpanding = collapsed().has(dirPath)
+
+    if (isExpanding) {
+      const path = rootPath()
+      const patterns = parseGitignore(path)
+      const loaded = loadChildren(dirPath, patterns)
+      setTree((t) => updateTree(t, dirPath, loaded))
+    }
+
     setCollapsed((prev) => {
       const next = new Set(prev)
       if (next.has(dirPath)) {
         next.delete(dirPath)
       } else {
         next.add(dirPath)
-        const path = rootPath()
-        const patterns = parseGitignore(path)
-        const loaded = loadChildren(dirPath, patterns)
-        setTree((t) => updateTree(t, dirPath, loaded))
       }
       kv().saveCollapsed([...next])
       return next

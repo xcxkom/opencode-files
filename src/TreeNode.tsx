@@ -2,6 +2,7 @@
 import { For, createMemo, type JSX } from "solid-js"
 import type { TreeNode as TreeNodeData } from "./scanner.js"
 import type { FileStatus } from "./gitStatus.js"
+import { rgbaToHex } from "./colors.js"
 import type { Palette } from "./colors.js"
 
 interface TreeNodeProps {
@@ -14,11 +15,6 @@ interface TreeNodeProps {
   collapsed: Set<string>
   onToggle: (path: string) => void
   onSelect: (path: string) => void
-}
-
-function rgbaToHex(c: { r: number; g: number; b: number; a: number }): string {
-  const toHex = (n: number) => Math.round(n * 255).toString(16).padStart(2, "0")
-  return `#${toHex(c.r)}${toHex(c.g)}${toHex(c.b)}`
 }
 
 export function TreeNode(props: TreeNodeProps): JSX.Element {

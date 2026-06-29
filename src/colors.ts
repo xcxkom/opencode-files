@@ -72,6 +72,11 @@ function desaturateColor(color: unknown, fallback: RGBA): RGBA {
   return { r: nr, g: ng, b: nb, a }
 }
 
+export function rgbaToHex(c: { r: number; g: number; b: number; a: number }): string {
+  const toHex = (n: number) => Math.round(n * 255).toString(16).padStart(2, "0")
+  return `#${toHex(c.r)}${toHex(c.g)}${toHex(c.b)}`
+}
+
 export function createPalette(theme: Record<string, unknown>): Palette {
   const sat = (key: string, fb: RGBA) => desaturateColor(theme[key], fb)
   return {
