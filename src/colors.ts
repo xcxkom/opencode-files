@@ -72,16 +72,6 @@ function desaturateColor(color: unknown, fallback: RGBA): RGBA {
   return { r: nr, g: ng, b: nb, a }
 }
 
-function parseFallback(hex: string): RGBA {
-  const h = hex.replace("#", "")
-  return {
-    r: parseInt(h.substring(0, 2), 16) / 255,
-    g: parseInt(h.substring(2, 4), 16) / 255,
-    b: parseInt(h.substring(4, 6), 16) / 255,
-    a: 1,
-  }
-}
-
 export function createPalette(theme: Record<string, unknown>): Palette {
   const sat = (key: string, fb: RGBA) => desaturateColor(theme[key], fb)
   return {
