@@ -1,11 +1,8 @@
 /** @jsxImportSource @opentui/solid */
-import { For, type JSX } from "solid-js"
-import { createMemo } from "solid-js"
-import { loadChildren } from "./scanner.js"
+import { For, createMemo, type JSX } from "solid-js"
 import type { TreeNode as TreeNodeData } from "./scanner.js"
 import type { FileStatus } from "./gitStatus.js"
 import type { Palette } from "./colors.js"
-import { parseGitignore } from "./gitignore.js"
 
 interface TreeNodeProps {
   node: TreeNodeData
