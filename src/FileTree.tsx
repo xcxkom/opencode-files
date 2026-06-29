@@ -95,7 +95,8 @@ export function FileTree(props: FileTreeProps): JSX.Element {
   }
 
   function handleSelect(filePath: string) {
-    ;(props.api as any).openFile?.(filePath)
+    const api = props.api as TuiPluginApi & { openFile?: (path: string) => void }
+    api.openFile?.(filePath)
   }
 
   return (

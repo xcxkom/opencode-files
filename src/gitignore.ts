@@ -7,7 +7,6 @@ function isNegation(pattern: string): boolean {
 
 function normalizePattern(pattern: string): string {
   let p = pattern
-  if (p.startsWith("/")) p = p.slice(1)
   if (p.endsWith("/")) p = p.slice(0, -1)
   return p
 }
@@ -43,17 +42,29 @@ export function isIgnored(relativePath: string, patterns: string[]): boolean {
 }
 
 function matchGlob(path: string, pattern: string): boolean {
+  const anchored = pattern.startsWith("/")
+  if (anchored) pattern = pattern.slice(1)
+
   if (!pattern.includes("*") && !pattern.includes("?")) {
-    return path === pattern || path.startsWith(pattern + "/")
+    if (anchored) return path === pattern || path.startsWith(pattern + "/")
+    return path === pattern || path.startsWith(pattern + "/") || (path.split("/").pop() ?? "") === pattern
   }
-  const regexStr = pattern
+
+  let regexStr = pattern
     .replace(/[.+^${}()|[\]\\]/g, "\\$&")
-    .replace(/\*/g, ".*")
-    .replace(/\?/g, ".")
+    .replace(/\*\*/g, "\u0000")
+    .replace(/\*/g, "[^/]*")
+    .replace(/\u0000/g, ".*")
+    .replace(/\?/g, "[^/]")
+
+  if (anchored) {
+    const regex = new RegExp(`^${regexStr}$`)
+    return regex.test(path) || new RegExp(`^${regexStr}/`).test(path)
+  }
+
   const regex = new RegExp(`^${regexStr}$`)
   if (regex.test(path)) return true
-  const dirRegex = new RegExp(`^${regexStr}/`)
-  if (dirRegex.test(path)) return true
+  if (new RegExp(`^${regexStr}/`).test(path)) return true
   const basename = path.split("/").pop() ?? ""
   return regex.test(basename)
 }
