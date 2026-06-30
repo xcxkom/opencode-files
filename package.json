@@ -11,7 +11,7 @@
       "types": "./dist/index.d.ts"
     },
     "./tui": {
-      "import": "./src/index.ts",
+      "import": "./dist/index.js",
       "config": {
         "enabled": true
       }
