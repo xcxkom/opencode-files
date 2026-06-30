@@ -1,6 +1,6 @@
 import type { TuiPluginModule, TuiSlotPlugin, TuiSlotContext, TuiPluginApi } from "@opencode-ai/plugin/tui"
 import type { JSX } from "solid-js"
-import { FileTree } from "./FileTree.jsx"
+import { FileTree } from "./FileTree.js"
 
 interface PluginOptions {
   maxDepth?: number

@@ -7,7 +7,7 @@ import { scanDir, loadChildren, type TreeNode as TreeNodeData } from "./scanner.
 import { parseGitignore } from "./gitignore.js"
 import { startPolling, type FileStatus } from "./gitStatus.js"
 import { createKV } from "./kv.js"
-import { TreeNode } from "./TreeNode.jsx"
+import { TreeNode } from "./TreeNode.js"
 import { existsSync } from "node:fs"
 
 interface FileTreeProps {
